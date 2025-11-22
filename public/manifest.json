@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Video Sniffer",
+  "version": "0.1.0",
+  "description": "Sniff HLS (.m3u8) streams and help you download them.",
+  "permissions": [
+    "webRequest",
+    "downloads",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "icons/icon-16.svg",
+    "32": "icons/icon-32.svg",
+    "48": "icons/icon-48.svg",
+    "128": "icons/icon-128.svg"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon-16.svg",
+      "32": "icons/icon-32.svg"
+    },
+    "default_popup": "popup.html",
+    "default_title": "Video Sniffer"
+  },
+  "options_page": "options.html"
+}

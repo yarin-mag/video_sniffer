@@ -1,0 +1,14 @@
+{
+  "name": "video-sniffer-extension",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.31",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.5.0"
+  }
+}

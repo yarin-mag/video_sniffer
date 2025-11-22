@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Video Sniffer Options</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        padding: 16px;
+        background: #f9fafb;
+        color: #111827;
+      }
+      h1 {
+        font-size: 18px;
+        margin-bottom: 4px;
+      }
+      .subtitle {
+        font-size: 12px;
+        color: #6b7280;
+        margin-bottom: 16px;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 4px;
+        font-weight: 500;
+      }
+      input[type="text"], select {
+        width: 100%;
+        padding: 6px 8px;
+        border-radius: 6px;
+        border: 1px solid #d1d5db;
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+      .row {
+        margin-bottom: 12px;
+      }
+      .checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      button {
+        padding: 6px 12px;
+        font-size: 13px;
+        border-radius: 9999px;
+        border: none;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+      }
+      #status {
+        margin-top: 8px;
+        font-size: 12px;
+        color: #16a34a;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Video Sniffer – Options</h1>
+    <div class="subtitle">Configure ffmpeg template and defaults.</div>
+    <form id="optionsForm">
+      <div class="row">
+        <label for="os">Operating System (for ffmpeg command)</label>
+        <select id="os">
+          <option value="windows">Windows</option>
+          <option value="mac">macOS</option>
+          <option value="linux">Linux</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="referer">Referer header for ffmpeg</label>
+        <input id="referer" type="text" placeholder="https://opal.openu.ac.il/" />
+      </div>
+
+      <div class="row">
+        <label for="outputName">Default output filename (without extension)</label>
+        <input id="outputName" type="text" placeholder="output" />
+      </div>
+
+      <div class="checkbox-row">
+        <input id="includeHeaders" type="checkbox" />
+        <label for="includeHeaders">Include headers (User-Agent + Referer) in ffmpeg command</label>
+      </div>
+
+      <div class="row">
+        <label for="ignorePatterns">Ignore URL patterns (comma-separated)</label>
+        <input
+          id="ignorePatterns"
+          type="text"
+          placeholder="chunklist, media_, segment, index_, audio, subtitles"
+        />
+      </div>
+
+      <button type="submit">Save</button>
+      <div id="status"></div>
+    </form>
+
+    <script src="options.js"></script>
+  </body>
+</html>
